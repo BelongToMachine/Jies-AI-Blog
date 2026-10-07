@@ -137,8 +137,8 @@ const NavBar = () => {
 
     const animation = navElement.animate(
       [
-        { opacity: 0, transform: "translateY(-10px)" },
-        { opacity: 1, transform: "translateY(0)" },
+        { opacity: 0, top: "-10px" },
+        { opacity: 1, top: "0px" },
       ],
       {
         duration: 260,
