@@ -1,6 +1,9 @@
 import { getMdxArticle, getMdxArticleList } from "@/app/service/mdxArticles"
 import { notFound } from "next/navigation"
 import ArticleDetailLayout from "@/app/articles/_components/ArticleDetailLayout"
+import type { Metadata } from "next"
+import { locales } from "@/app/i18n/routing"
+import { getLocalizedOpenGraph, getLocalizedPath } from "@/app/lib/seo"
 
 interface Props {
   params: { locale: string; slug: string }
@@ -36,22 +39,51 @@ export default async function ArticleDetailPage({ params }: Props) {
   )
 }
 
-export async function generateMetadata({ params }: Props) {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const article = await getMdxArticle(params.slug, params.locale).catch(() => null)
 
   if (!article || article.locale !== params.locale) {
-    return {}
+    notFound()
+  }
+
+  const publishedArticles = await getMdxArticleList()
+  const languages: Record<string, string> = {}
+
+  for (const locale of locales) {
+    if (
+      publishedArticles.some(
+        (publishedArticle) =>
+          publishedArticle.locale === locale &&
+          publishedArticle.slug === params.slug
+      )
+    ) {
+      languages[locale] = getLocalizedPath(
+        locale,
+        `articles/${params.slug}`
+      )
+    }
+  }
+
+  if (languages.zh) {
+    languages["x-default"] = languages.zh
   }
 
   return {
     title: article.title,
     description: article.description,
     alternates: {
-      canonical: `/${params.locale}/articles/${params.slug}`,
-      languages: {
-        en: `/en/articles/${params.slug}`,
-        zh: `/zh/articles/${params.slug}`,
-      },
+      canonical: getLocalizedPath(
+        params.locale,
+        `articles/${params.slug}`
+      ),
+      languages,
     },
+    openGraph: getLocalizedOpenGraph(
+      params.locale,
+      `articles/${params.slug}`,
+      article.title,
+      article.description,
+      "article"
+    ),
   }
 }

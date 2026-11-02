@@ -3,6 +3,11 @@ import { getTranslations } from "next-intl/server"
 import { Link } from "@/app/i18n/navigation"
 import { getMdxArticleList } from "@/app/service/mdxArticles"
 import { RetroBadge } from "@/app/components/system/RetroBadge"
+import {
+  getLanguageAlternates,
+  getLocalizedOpenGraph,
+  getLocalizedPath,
+} from "@/app/lib/seo"
 
 interface Props {
   params: { locale: string }
@@ -71,11 +76,14 @@ export async function generateMetadata({ params }: Props) {
     title: t("mdxArticlesTitle"),
     description: t("mdxArticlesDescription"),
     alternates: {
-      canonical: `/${params.locale}/articles`,
-      languages: {
-        en: "/en/articles",
-        zh: "/zh/articles",
-      },
+      canonical: getLocalizedPath(params.locale, "articles"),
+      languages: getLanguageAlternates("articles"),
     },
+    openGraph: getLocalizedOpenGraph(
+      params.locale,
+      "articles",
+      t("mdxArticlesTitle"),
+      t("mdxArticlesDescription")
+    ),
   }
 }

@@ -9,6 +9,7 @@ import { GlobalChatRuntimeProvider } from "./context/GlobalChatRuntimeContext"
 import { Analytics } from "@vercel/analytics/next"
 import DeferredFontLoader from "./DeferredFontLoader"
 import { bebasNeue } from "@/lib/fonts"
+import { SITE_URL } from "@/app/lib/seo"
 
 const analyticsEnabled =
   process.env.NEXT_PUBLIC_ENABLE_VERCEL_ANALYTICS === "true"
@@ -20,6 +21,7 @@ const defaultDescription =
 const iconVersion = "20260623b"
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   applicationName: siteName,
   title: {
     default: defaultTitle,

@@ -164,6 +164,11 @@ export async function getMdxArticle(slug: string, locale?: string) {
   const rawContent = await readArticleFile(matchedRecord)
   const { data } = matter(rawContent)
   const frontmatter = data as Frontmatter
+
+  if (frontmatter.isPublished === false) {
+    throw new Error(`MDX article is not published: ${slug}`)
+  }
+
   const parser = new BlogParser(rawContent)
   const { header, htmlContent, headings } = await parser.getParserdContent(
     frontmatter.locale ?? matchedRecord.locale,
