@@ -1,9 +1,14 @@
 import { getMdxArticle, getMdxArticleList } from "@/app/service/mdxArticles"
 import { notFound } from "next/navigation"
 import ArticleDetailLayout from "@/app/articles/_components/ArticleDetailLayout"
+import ArticleStructuredData from "@/app/components/seo/ArticleStructuredData"
 import type { Metadata } from "next"
 import { locales } from "@/app/i18n/routing"
-import { getLocalizedOpenGraph, getLocalizedPath } from "@/app/lib/seo"
+import {
+  getLocalizedOpenGraph,
+  getLocalizedPath,
+  SITE_URL,
+} from "@/app/lib/seo"
 
 interface Props {
   params: { locale: string; slug: string }
@@ -25,17 +30,27 @@ export default async function ArticleDetailPage({ params }: Props) {
     notFound()
   }
 
+  const canonicalUrl = `${SITE_URL}${getLocalizedPath(
+    params.locale,
+    `articles/${params.slug}`
+  )}`
+
   return (
-    <ArticleDetailLayout
-      article={{
-        slug: article.slug,
-        title: article.title,
-        publishedOn: article.publishedOn,
-        locale: article.locale,
-        htmlContent: article.htmlContent,
-        headings: article.headings,
-      }}
-    />
+    <>
+      <ArticleStructuredData article={article} canonicalUrl={canonicalUrl} />
+      <ArticleDetailLayout
+        article={{
+          slug: article.slug,
+          title: article.title,
+          publishedOn: article.publishedOn,
+          updatedOn: article.updatedOn,
+          author: article.author,
+          locale: article.locale,
+          htmlContent: article.htmlContent,
+          headings: article.headings,
+        }}
+      />
+    </>
   )
 }
 

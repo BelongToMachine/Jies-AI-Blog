@@ -12,9 +12,12 @@ export interface MdxArticleListItem {
   title: string
   description: string
   publishedOn: string
+  updatedOn?: string
+  author?: string
   locale: ArticleLocale
   source: "private-mdx"
   category?: string
+  tags?: string[]
 }
 
 export interface MdxArticle extends MdxArticleListItem {
@@ -30,6 +33,9 @@ interface Frontmatter {
   slug?: string
   isPublished?: boolean
   category?: string
+  author?: string
+  updatedOn?: string
+  tags?: unknown
 }
 
 interface ArticleFileRecord {
@@ -110,6 +116,17 @@ async function readArticleFile(record: ArticleFileRecord) {
   return fs.readFile(record.filePath, "utf8")
 }
 
+function normalizeTags(tags: unknown): string[] | undefined {
+  if (!Array.isArray(tags)) return undefined
+
+  const normalized = tags
+    .filter((tag): tag is string => typeof tag === "string")
+    .map((tag) => tag.trim())
+    .filter(Boolean)
+
+  return normalized.length ? normalized : undefined
+}
+
 function normalizeArticleRecord(
   record: ArticleFileRecord,
   frontmatter: Frontmatter
@@ -119,6 +136,9 @@ function normalizeArticleRecord(
     title: toTitleCase(frontmatter.title ?? record.slug),
     description: frontmatter.description ?? "",
     publishedOn: frontmatter.publishedOn ?? "",
+    updatedOn: frontmatter.updatedOn?.trim() || undefined,
+    author: frontmatter.author?.trim() || undefined,
+    tags: normalizeTags(frontmatter.tags),
     locale: frontmatter.locale ?? record.locale,
     source: "private-mdx" as const,
     category: frontmatter.category,

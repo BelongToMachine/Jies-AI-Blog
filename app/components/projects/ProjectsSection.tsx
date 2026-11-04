@@ -1,7 +1,12 @@
 import type { ReactNode } from "react"
 import { getTranslations } from "next-intl/server"
 import Image from "next/image"
+import { Link } from "@/app/i18n/navigation"
 import { cn } from "@/lib/utils"
+import {
+  projectCatalog,
+  type ProjectKey,
+} from "@/app/lib/projectCatalog"
 import {
   DatabaseDollarIcon,
   HumanAgentIcon,
@@ -12,70 +17,45 @@ const metaTextClassName =
 const accentLabelClassName =
   "text-[13px] font-semibold uppercase tracking-[0.08em] text-primary"
 
-type ProjectKey = "financial" | "uxAgent"
-type ProjectRoleKey = "frontend" | "fullstack"
-type ProjectTrackKey = "architecture" | "aiTooling"
-
-interface ProjectConfig {
-  key: ProjectKey
-  roleKey: ProjectRoleKey
-  trackKey: ProjectTrackKey
-  tech: string[]
-  highlightsCount: number
-  icon: ReactNode
-  accentColor: "primary" | "amber" | "green"
-}
-
 interface FeaturedProjectSection {
   label: string
   title: string
   highlights: string[]
 }
 
-const projects: ProjectConfig[] = [
-  {
-    key: "financial",
-    roleKey: "frontend",
-    trackKey: "architecture",
-    tech: ["React", "TypeScript", "TanStack Query", "Zustand", "Vite", "MUI"],
-    highlightsCount: 3,
-    icon: <DatabaseDollarIcon className="h-12 w-12 text-primary md:h-14 md:w-14" />,
-    accentColor: "primary",
-  },
-  {
-    key: "uxAgent",
-    roleKey: "fullstack",
-    trackKey: "aiTooling",
-    tech: ["GitHub Copilot", "TypeScript", "Node.js", "CLI", "React", "MUI"],
-    highlightsCount: 3,
-    icon: (
-      <HumanAgentIcon className="h-12 w-12 text-[hsl(var(--signal-amber))]/85 md:h-14 md:w-14" />
-    ),
-    accentColor: "amber",
-  },
-]
+const projectIcons: Record<ProjectKey, ReactNode> = {
+  financial: (
+    <DatabaseDollarIcon className="h-12 w-12 text-primary md:h-14 md:w-14" />
+  ),
+  uxAgent: (
+    <HumanAgentIcon className="h-12 w-12 text-[hsl(var(--signal-amber))]/85 md:h-14 md:w-14" />
+  ),
+}
+
+const projects = projectCatalog.map((project) => ({
+  ...project,
+  icon: projectIcons[project.key],
+}))
+
+type ProjectConfig = (typeof projects)[number]
 
 function accentBorder(color: ProjectConfig["accentColor"]) {
   if (color === "amber") return "border-border/40 hover:border-[hsl(var(--signal-amber))]/34"
-  if (color === "green") return "border-border/40 hover:border-primary/40"
   return "border-border/40 hover:border-primary/40"
 }
 
 function accentBar(color: ProjectConfig["accentColor"]) {
   if (color === "amber") return "bg-gradient-to-r from-[hsl(var(--signal-amber))]/42 via-primary/12 to-transparent"
-  if (color === "green") return "bg-gradient-to-r from-primary/66 via-primary/22 to-transparent"
   return ""
 }
 
 function accentBullet(color: ProjectConfig["accentColor"]) {
   if (color === "amber") return "bg-[hsl(var(--signal-amber))]/54"
-  if (color === "green") return "bg-primary/58"
   return "bg-primary/60"
 }
 
 function accentText(color: ProjectConfig["accentColor"]) {
   if (color === "amber") return "!text-[hsl(var(--signal-amber))]"
-  if (color === "green") return "!text-primary"
   return ""
 }
 
@@ -83,16 +63,11 @@ function accentIconShell(color: ProjectConfig["accentColor"]) {
   if (color === "amber") {
     return "border-[hsl(var(--signal-amber))]/20 bg-[hsl(var(--signal-amber))]/8"
   }
-  if (color === "green") return "border-primary/18 bg-primary/8"
   return "border-primary/18 bg-primary/8"
 }
 
 export default async function ProjectsSection() {
   const t = await getTranslations("projects")
-  const timelineProjectKeys: ProjectKey[] = ["financial", "uxAgent"]
-  const secondaryProjects = projects.filter(
-    (project) => !timelineProjectKeys.includes(project.key),
-  )
 
   return (
     <section id="projects">
@@ -143,9 +118,9 @@ export default async function ProjectsSection() {
         </div>
       </div>
 
-      {secondaryProjects.length > 0 ? (
+      {projects.length > 0 ? (
         <div className="mt-5 grid gap-5 lg:grid-cols-2">
-          {secondaryProjects.map((project, index) => (
+          {projects.map((project, index) => (
             <ProjectSupportCard
               key={project.key}
               project={project}
@@ -160,6 +135,7 @@ export default async function ProjectsSection() {
                   t(`${project.key}.highlight${highlightIndex + 1}`),
               )}
               stackLabel={t("stackLabel")}
+              caseStudyLabel={t("caseStudyLink")}
             />
           ))}
         </div>
@@ -344,6 +320,7 @@ function ProjectSupportCard({
   description,
   highlights,
   stackLabel,
+  caseStudyLabel,
 }: {
   project: ProjectConfig
   projectIndex: string
@@ -353,6 +330,7 @@ function ProjectSupportCard({
   description: string
   highlights: string[]
   stackLabel: string
+  caseStudyLabel: string
 }) {
   return (
     <article className={cn(
@@ -412,6 +390,16 @@ function ProjectSupportCard({
             </span>
           ))}
         </div>
+      </div>
+
+      <div className="mt-5 border-t border-border/60 pt-4">
+        <Link
+          href={`/projects/${project.slug}`}
+          className="inline-flex items-center gap-2 text-sm font-medium text-primary transition-colors hover:text-foreground hover:underline"
+        >
+          {caseStudyLabel}
+          <span aria-hidden="true">→</span>
+        </Link>
       </div>
     </article>
   )

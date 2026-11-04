@@ -15,9 +15,9 @@ const analyticsEnabled =
   process.env.NEXT_PUBLIC_ENABLE_VERCEL_ANALYTICS === "true"
 
 const siteName = "Jie"
-const defaultTitle = `${siteName} | Front-End Developer & AI Engineer`
+const defaultTitle = `${siteName} | Full-Stack AI Product Engineer`
 const defaultDescription =
-  "Portfolio of Jie — a front-end developer building polished React, Next.js, TypeScript, and AI experiences."
+  "Jie builds production-ready web apps and AI product features with React, Next.js, PostgreSQL, Prisma, Redis, and LLM APIs."
 const iconVersion = "20260623b"
 
 export const metadata: Metadata = {
@@ -29,12 +29,17 @@ export const metadata: Metadata = {
   },
   description: defaultDescription,
   keywords: [
-    "front-end developer",
+    "full-stack AI product engineer",
+    "front-end development",
+    "UX",
+    "AI agents",
     "React",
     "Next.js",
     "TypeScript",
-    "AI",
-    "remote developer",
+    "PostgreSQL",
+    "Prisma",
+    "Redis",
+    "LLM APIs",
   ],
   openGraph: {
     title: defaultTitle,

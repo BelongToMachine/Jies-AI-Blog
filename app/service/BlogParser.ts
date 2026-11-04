@@ -6,8 +6,9 @@ import { toTitleCase } from "@/app/lib/mapper"
 
 export interface ArticleHeader {
   title: string
-  date: string
-  author: string
+  date?: string
+  author?: string
+  updatedOn?: string
 }
 
 export interface Heading {

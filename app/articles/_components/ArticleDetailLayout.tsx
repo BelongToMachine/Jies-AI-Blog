@@ -1,6 +1,7 @@
 "use client"
 
 import React, { useCallback, useRef, useState } from "react"
+import { useTranslations } from "next-intl"
 import { Box, Container, Grid } from "@radix-ui/themes"
 import { cn } from "@/lib/utils"
 import PixelMenuIcon from "@/app/components/system/PixelMenuIcon"
@@ -18,6 +19,8 @@ interface ArticleDetailLayoutProps {
     slug: string
     title: string
     publishedOn: string
+    updatedOn?: string
+    author?: string
     locale: string
     htmlContent: string
     headings: Heading[]
@@ -25,6 +28,7 @@ interface ArticleDetailLayoutProps {
 }
 
 export default function ArticleDetailLayout({ article }: ArticleDetailLayoutProps) {
+  const t = useTranslations("article")
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const sidebarTriggerRef = useRef<HTMLButtonElement>(null)
   const sidebarRef = useRef<HTMLElement>(null)
@@ -100,7 +104,22 @@ export default function ArticleDetailLayout({ article }: ArticleDetailLayoutProp
                   {article.title}
                 </h1>
                 <div className="flex flex-wrap items-center gap-3">
-                  <RetroBadge tone="amber">{article.publishedOn}</RetroBadge>
+                  {article.publishedOn ? (
+                    <RetroBadge tone="amber">
+                      <time dateTime={article.publishedOn}>{article.publishedOn}</time>
+                    </RetroBadge>
+                  ) : null}
+                  {article.updatedOn ? (
+                    <RetroBadge tone="neutral">
+                      {t("updatedLabel")}: {" "}
+                      <time dateTime={article.updatedOn}>{article.updatedOn}</time>
+                    </RetroBadge>
+                  ) : null}
+                  {article.author ? (
+                    <RetroBadge tone="neutral">
+                      {t("authorLabel")}: {article.author}
+                    </RetroBadge>
+                  ) : null}
                   <RetroBadge tone="primary">MDX POC</RetroBadge>
                   <RetroBadge tone="neutral">{article.locale}</RetroBadge>
                 </div>

@@ -152,6 +152,8 @@
     "description": "Projects I've contributed to or led, spanning financial systems, e-commerce platforms, and AI applications.",
     "featuredLabel": "MY WORK EXPERIENCE",
     "stackLabel": "Stack",
+    "caseStudyLink": "View case study",
+    "backToProjects": "Back to projects",
     "projectLabel": "Project {index}",
     "contributionsLabel": "Key contributions",
     "roles": {
@@ -358,6 +360,8 @@
     "likeButton": "Likes ({count})",
     "dislikeButton": "Dislike",
     "likeStatus": "Liked. Total likes: {count}.",
+    "authorLabel": "By",
+    "updatedLabel": "Updated",
     "fanDescription": "I enjoy building weird stuff with code. A few months ago, I made this anti-dislike wind generator that literally blows the dislike button away from your cursor. It\u2019s just for fun :)"
   },
   "footer": {
@@ -420,13 +424,13 @@
     "emailRequired": "Please enter your email address so Jie can reply."
   },
   "meta": {
-    "homeTitle": "Front-End Developer & AI Engineer",
-    "homeDescription": "Portfolio of Jie — a front-end developer specializing in React, Next.js, TypeScript, and AI.",
+    "homeTitle": "Full-Stack AI Product Engineer",
+    "homeDescription": "Jie's portfolio of production-ready web apps and AI product features built with React, Next.js, PostgreSQL, Prisma, Redis, and LLM APIs.",
     "aiTitle": "AI Lab",
-    "aiDescription": "AI assistant focused on Jie's portfolio, front-end work, and project decisions.",
+    "aiDescription": "Ask the AI assistant about Jie's projects, articles, implementation choices, and working style, or have it organize answers into structured summaries.",
     "mdxArticlesTitle": "Articles & Notes",
-    "mdxArticlesDescription": "MDX notes focused on long-form writing, custom components, and interactive reading experiments.",
+    "mdxArticlesDescription": "Technical articles on building AI coding agents, sandboxed developer tools, IDE integrations, and Next.js rendering patterns.",
     "contactTitle": "Contact",
-    "contactDescription": "Get in touch with Jie, a front-end developer & AI prompt engineer. Use AI to draft a professional email in seconds."
+    "contactDescription": "Contact Jie, a Full-Stack AI Product Engineer working across frontend and UX, AI agents, cloud, and DevOps. Use the on-site AI assistant to draft a professional email."
   }
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import AboutSections from "../components/about/AboutSections"
+import ProfileStructuredData from "@/app/components/seo/ProfileStructuredData"
 import { getTranslations } from "next-intl/server"
 import {
   getLanguageAlternates,
@@ -32,12 +33,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default function IndexPage({ params }: Props) {
   return (
-    <AboutSections
-      locale={params.locale}
-      sectionId="home-about-section"
-      showBackLink={false}
-      pinHeroUnderDesktop
-      roundedButtons
-    />
+    <>
+      <ProfileStructuredData locale={params.locale} />
+      <AboutSections
+        locale={params.locale}
+        sectionId="home-about-section"
+        showBackLink={false}
+        pinHeroUnderDesktop
+        roundedButtons
+      />
+    </>
   )
 }
