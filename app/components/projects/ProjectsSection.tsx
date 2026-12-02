@@ -1,19 +1,7 @@
-import type { ReactNode } from "react"
 import { getTranslations } from "next-intl/server"
 import Image from "next/image"
-import { Link } from "@/app/i18n/navigation"
 import { cn } from "@/lib/utils"
-import {
-  projectCatalog,
-  type ProjectKey,
-} from "@/app/lib/projectCatalog"
-import {
-  DatabaseDollarIcon,
-  HumanAgentIcon,
-} from "./PixelProjectIcons"
 
-const metaTextClassName =
-  "text-[11px] font-medium leading-none tracking-[0.04em] text-muted-foreground"
 const accentLabelClassName =
   "text-[13px] font-semibold uppercase tracking-[0.08em] text-primary"
 
@@ -21,49 +9,6 @@ interface FeaturedProjectSection {
   label: string
   title: string
   highlights: string[]
-}
-
-const projectIcons: Record<ProjectKey, ReactNode> = {
-  financial: (
-    <DatabaseDollarIcon className="h-12 w-12 text-primary md:h-14 md:w-14" />
-  ),
-  uxAgent: (
-    <HumanAgentIcon className="h-12 w-12 text-[hsl(var(--signal-amber))]/85 md:h-14 md:w-14" />
-  ),
-}
-
-const projects = projectCatalog.map((project) => ({
-  ...project,
-  icon: projectIcons[project.key],
-}))
-
-type ProjectConfig = (typeof projects)[number]
-
-function accentBorder(color: ProjectConfig["accentColor"]) {
-  if (color === "amber") return "border-border/40 hover:border-[hsl(var(--signal-amber))]/34"
-  return "border-border/40 hover:border-primary/40"
-}
-
-function accentBar(color: ProjectConfig["accentColor"]) {
-  if (color === "amber") return "bg-gradient-to-r from-[hsl(var(--signal-amber))]/42 via-primary/12 to-transparent"
-  return ""
-}
-
-function accentBullet(color: ProjectConfig["accentColor"]) {
-  if (color === "amber") return "bg-[hsl(var(--signal-amber))]/54"
-  return "bg-primary/60"
-}
-
-function accentText(color: ProjectConfig["accentColor"]) {
-  if (color === "amber") return "!text-[hsl(var(--signal-amber))]"
-  return ""
-}
-
-function accentIconShell(color: ProjectConfig["accentColor"]) {
-  if (color === "amber") {
-    return "border-[hsl(var(--signal-amber))]/20 bg-[hsl(var(--signal-amber))]/8"
-  }
-  return "border-primary/18 bg-primary/8"
 }
 
 export default async function ProjectsSection() {
@@ -118,28 +63,6 @@ export default async function ProjectsSection() {
         </div>
       </div>
 
-      {projects.length > 0 ? (
-        <div className="mt-5 grid gap-5 lg:grid-cols-2">
-          {projects.map((project, index) => (
-            <ProjectSupportCard
-              key={project.key}
-              project={project}
-              projectIndex={`0${index + 2}`}
-              roleLabel={t(`roles.${project.roleKey}`)}
-              trackLabel={t(`tracks.${project.trackKey}`)}
-              title={t(`${project.key}.title`)}
-              description={t(`${project.key}.description`)}
-              highlights={Array.from(
-                { length: project.highlightsCount },
-                (_, highlightIndex) =>
-                  t(`${project.key}.highlight${highlightIndex + 1}`),
-              )}
-              stackLabel={t("stackLabel")}
-              caseStudyLabel={t("caseStudyLink")}
-            />
-          ))}
-        </div>
-      ) : null}
     </section>
   )
 }
@@ -308,112 +231,5 @@ function ProjectTimelineCard({
       </article>
       </div>
     </div>
-  )
-}
-
-function ProjectSupportCard({
-  project,
-  projectIndex,
-  roleLabel,
-  trackLabel,
-  title,
-  description,
-  highlights,
-  stackLabel,
-  caseStudyLabel,
-}: {
-  project: ProjectConfig
-  projectIndex: string
-  roleLabel: string
-  trackLabel: string
-  title: string
-  description: string
-  highlights: string[]
-  stackLabel: string
-  caseStudyLabel: string
-}) {
-  return (
-    <article className={cn(
-      "pixel-panel relative overflow-hidden border bg-card/88 p-6 transition-colors duration-200 md:p-7",
-      accentBorder(project.accentColor),
-    )}>
-      <div className={cn("absolute inset-x-0 top-0 h-[2px]", accentBar(project.accentColor))} />
-      <div className="flex items-start justify-between gap-4 border-b border-border/60 pb-4">
-        <div className="space-y-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <MetaPill>{projectIndex}</MetaPill>
-            <MetaPill>{roleLabel}</MetaPill>
-          </div>
-          <p className={cn(accentLabelClassName, accentText(project.accentColor))}>
-            {trackLabel}
-          </p>
-        </div>
-        <div
-          className={cn(
-            "flex h-16 w-16 shrink-0 items-center justify-center border-2",
-            accentIconShell(project.accentColor),
-          )}
-        >
-          {project.icon}
-        </div>
-      </div>
-
-      <div className="mt-5">
-        <h3 className="max-w-[20ch] text-[clamp(1.4rem,2vw,2rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-foreground">
-          {title}
-        </h3>
-        <p className="mt-3 text-pretty text-[15px] leading-[1.7] text-foreground">
-          {description}
-        </p>
-      </div>
-
-      <div className="mt-5 space-y-3 border-t border-border/60 pt-4">
-        {highlights.map((highlight) => (
-          <div key={highlight} className="flex items-start gap-2.5">
-            <span className={cn("mt-[5px] block h-4 w-[2px] shrink-0 rounded-full", accentBullet(project.accentColor))} />
-            <span className="text-[14px] leading-relaxed text-foreground">{highlight}</span>
-          </div>
-        ))}
-      </div>
-
-      <div className="mt-5 border-t border-border/60 pt-4">
-        <p className={cn(accentLabelClassName, accentText(project.accentColor))}>
-          {stackLabel}
-        </p>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {project.tech.map((tech) => (
-            <span
-              key={tech}
-              className="inline-flex items-center border border-border/60 bg-background/70 px-2.5 py-1 text-[11px] font-medium leading-none tracking-[0.04em] text-muted-foreground"
-            >
-              {tech}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      <div className="mt-5 border-t border-border/60 pt-4">
-        <Link
-          href={`/projects/${project.slug}`}
-          className="inline-flex items-center gap-2 text-sm font-medium text-primary transition-colors hover:text-foreground hover:underline"
-        >
-          {caseStudyLabel}
-          <span aria-hidden="true">→</span>
-        </Link>
-      </div>
-    </article>
-  )
-}
-
-function MetaPill({ children }: { children: ReactNode }) {
-  return (
-    <span
-      className={cn(
-        "inline-flex items-center border border-border/60 bg-background/70 px-2.5 py-1",
-        metaTextClassName,
-      )}
-    >
-      {children}
-    </span>
   )
 }
