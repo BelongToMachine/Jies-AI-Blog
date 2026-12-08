@@ -1,16 +1,12 @@
 # Development branch explanation:
 
-main - This is for update the backbone of the application, in addition, should update blog here
+main - This is the production branch for the application and blog. Production deployments use main.
 
 feature/... - This is for developing the main feature of the application
 
 bugfix/... - This is for fixing the main bug of the application
 
-CN-pro - This is for Chinese version production
-
--- When ready for production, should merge 'feature/...' and 'bugfix/...' into CN-pro, should merge main into CN-pro
-
--- After finish developing on 'feature/...' and 'bugfix/...' should merge them into main
+-- When ready for production, merge 'feature/...' and 'bugfix/...' into main
 
 -- Everytime create a new branch 'feature/...' and 'bugfix/...' should create them from main, so keep in mind that main should be updated before create a new branch from it
 

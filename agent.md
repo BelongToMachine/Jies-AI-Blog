@@ -161,10 +161,9 @@ issue_tracker/
 
 ## Git Branching Strategy
 
-- **`main`** — backbone + blog content updates
+- **`main`** — production branch, application backbone, and blog content updates
 - **`feature/...`** — new features (branch from `main`)
 - **`bugfix/...`** — bug fixes (branch from `main`)
-- **`CN-pro`** — Chinese version production (merge features/bugfix into this, then main into this)
 
 Always ensure `main` is up to date before creating new branches.
 

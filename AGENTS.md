@@ -212,9 +212,8 @@ Check `.env.example` for the full set. Key ones:
 - Toast: `react-hot-toast`.
 
 ## Git Branch Model (`knowledge.md`)
-- `main` — backbone and blog updates. Always keep updated before branching.
+- `main` — production deployment branch, application backbone, and blog updates. Always keep updated before branching.
 - `feature/...`, `bugfix/...` — branch from `main`, merge back into `main`.
-- `CN-pro` — Chinese production branch. Merge completed features/bugfixes into `main` first, then merge `main` into `CN-pro`.
 - Do not modify `.gitignore` without explicit permission.
 
 ## Skill Usage (Brief)
