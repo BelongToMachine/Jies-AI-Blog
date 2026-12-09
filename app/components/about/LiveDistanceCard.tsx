@@ -13,7 +13,7 @@ import { useAdaptiveMotion } from "@/app/hooks/useAdaptiveMotion"
 import { cn } from "@/lib/utils"
 
 const cardShell =
-  "pixel-panel !shadow-none overflow-hidden border border-border/80 bg-card/88 transition-colors duration-200 hover:border-primary/50"
+  "pixel-panel !shadow-none cursor-pointer overflow-hidden rounded-xl border border-border/80 bg-card/88 transition-[transform,border-color] duration-200 hover:z-10 hover:scale-[1.015] hover:!border-[#fcc31e] focus-within:!border-[#fcc31e] motion-reduce:hover:scale-100"
 const mapWidth = 800
 const mapHeight = 400
 const markerColor = "#f09150"

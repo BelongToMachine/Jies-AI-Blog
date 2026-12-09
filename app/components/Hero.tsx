@@ -157,7 +157,7 @@ function HeroCodeBlock({
   return (
     <div
       className={cn(
-        "hero-interactive origin-bottom-left overflow-hidden border-2 border-border transition-[transform,border-color,box-shadow] hover:scale-[1.015] hover:border-white/90 hover:ring-1 hover:ring-white/90 active:scale-[1.04] motion-reduce:hover:scale-100 motion-reduce:active:scale-100",
+        "hero-interactive origin-bottom-left overflow-hidden rounded-xl border-2 border-border transition-[transform,border-color,box-shadow] hover:scale-[1.015] hover:border-white/90 hover:ring-1 hover:ring-white/90 active:scale-[1.04] motion-reduce:hover:scale-100 motion-reduce:active:scale-100",
         className,
       )}
     >

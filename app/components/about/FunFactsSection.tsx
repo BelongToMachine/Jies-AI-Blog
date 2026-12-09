@@ -6,7 +6,7 @@ import WaveFlagCard from "./WaveFlagCard"
 // import TurkeyVolunteerCard from "./TurkeyVolunteerCard"
 
 const sharedCardShell =
-  "pixel-panel !shadow-none overflow-hidden border border-border/60 bg-card/88 transition-colors duration-200 hover:border-primary/40"
+  "pixel-panel !shadow-none cursor-pointer overflow-hidden rounded-xl border border-border/60 bg-card/88 transition-[transform,border-color] duration-200 hover:z-10 hover:scale-[1.015] hover:!border-[#fcc31e] focus-within:!border-[#fcc31e] motion-reduce:hover:scale-100"
 
 const LiveDistanceCard = dynamic(() => import("./LiveDistanceCard"), {
   ssr: false,
