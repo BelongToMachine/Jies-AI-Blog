@@ -15,16 +15,20 @@ const LatestBlogs = async () => {
 
   return (
     <RetroPanel
-      className="!shadow-none flex min-w-0 w-full flex-col"
+      className="!shadow-none cursor-pointer rounded-xl transition-[transform,border-color] duration-200 hover:z-10 hover:scale-[1.015] hover:!border-[#fcc31e] focus-within:!border-[#fcc31e] motion-reduce:hover:scale-100 flex min-w-0 w-full flex-col"
       typography="plain"
       eyebrow="recent logs"
-      title={t("latestBlogs")}
+      title={
+        <span className="inline-block origin-center cursor-pointer transition-transform hover:scale-[1.03] active:scale-[1.08] motion-reduce:hover:scale-100 motion-reduce:active:scale-100">
+          {t("latestBlogs")}
+        </span>
+      }
       action={
         <div className="flex w-full justify-start md:w-auto md:justify-end">
           <RetroBadge
             typography="plain"
             tone="primary"
-            className="px-2 text-[10px] tracking-[0.02em] md:px-2.5 md:text-[11px]"
+            className="hero-interactive origin-center rounded-xl px-2 text-[10px] tracking-[0.02em] transition-[transform,background-color,border-color,color] hover:scale-[1.03] hover:border-primary/70 hover:bg-primary/[0.09] hover:text-foreground active:scale-[1.08] motion-reduce:hover:scale-100 motion-reduce:active:scale-100 md:px-2.5 md:text-[11px]"
           >
             {recent.length} items
           </RetroBadge>
@@ -36,7 +40,7 @@ const LatestBlogs = async () => {
         {recent.map((article) => (
           <div
             key={article.slug}
-            className="pixel-panel !shadow-none flex w-full min-w-0 flex-col gap-3 border border-border/70 bg-background/70 px-3 py-3.5 sm:px-4 sm:py-4 md:flex-row md:items-start md:justify-between md:gap-4 lg:items-center"
+            className="pixel-panel !shadow-none cursor-pointer rounded-xl flex w-full min-w-0 flex-col gap-3 border border-border/70 bg-background/70 px-3 py-3.5 sm:px-4 sm:py-4 md:flex-row md:items-start md:justify-between md:gap-4 lg:items-center"
           >
             <div className="flex min-w-0 flex-1 flex-col gap-2">
               <Link
@@ -50,14 +54,14 @@ const LatestBlogs = async () => {
               <RetroBadge
                 typography="plain"
                 tone="primary"
-                className="px-2 text-[10px] tracking-[0.02em] md:px-2.5 md:text-[11px]"
+                className="hero-interactive origin-center rounded-xl px-2 text-[10px] tracking-[0.02em] transition-[transform,background-color,border-color,color] hover:scale-[1.03] hover:border-primary/70 hover:bg-primary/[0.09] hover:text-foreground active:scale-[1.08] motion-reduce:hover:scale-100 motion-reduce:active:scale-100 md:px-2.5 md:text-[11px]"
               >
                 {article.category ? tBlog(`category.${article.category}`) : "MDX"}
               </RetroBadge>
               <RetroBadge
                 typography="plain"
                 tone="neutral"
-                className="px-2 text-[10px] tracking-[0.02em] md:px-2.5 md:text-[11px]"
+                className="hero-interactive origin-center rounded-xl px-2 text-[10px] tracking-[0.02em] transition-[transform,background-color,border-color,color] hover:scale-[1.03] hover:border-foreground/40 hover:bg-muted hover:text-foreground active:scale-[1.08] motion-reduce:hover:scale-100 motion-reduce:active:scale-100 md:px-2.5 md:text-[11px]"
               >
                 {article.publishedOn}
               </RetroBadge>

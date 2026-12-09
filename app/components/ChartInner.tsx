@@ -109,6 +109,25 @@ const PixelBarShape = (props: any) => {
   )
 }
 
+const ChartHoverHighlight = ({ x, y, width, height }: {
+  x?: number
+  y?: number
+  width?: number
+  height?: number
+}) => (
+  <rect
+    x={x}
+    y={y}
+    width={width}
+    height={height}
+    rx={12}
+    fill="hsl(var(--muted) / 0.2)"
+    stroke="#fcc31e"
+    strokeWidth={2}
+    pointerEvents="none"
+  />
+)
+
 const PixelTooltip = ({
   active,
   payload,
@@ -118,6 +137,7 @@ const PixelTooltip = ({
   if (!active || !payload?.length) return null
   return (
     <div
+      className="rounded-xl"
       style={{
         backgroundColor: "hsl(var(--card))",
         border: "2px solid hsl(var(--border))",
@@ -198,7 +218,7 @@ const ChartInner = ({
 
   return (
     <figure
-      className="pixel-panel !shadow-none panel-grid flex min-w-0 flex-1 flex-col overflow-hidden border border-border/80 bg-card/88 p-3 sm:p-4 md:p-5"
+      className="pixel-panel !shadow-none panel-grid cursor-pointer rounded-xl transition-[transform,border-color] duration-200 hover:z-10 hover:scale-[1.015] hover:!border-[#fcc31e] focus-within:!border-[#fcc31e] motion-reduce:hover:scale-100 flex min-w-0 flex-1 flex-col overflow-hidden border border-border/80 bg-card/88 p-3 sm:p-4 md:p-5"
       aria-labelledby={`${chartId}-label`}
       aria-describedby={`${chartId}-summary`}
     >
@@ -208,7 +228,7 @@ const ChartInner = ({
       <p id={`${chartId}-summary`} className="sr-only">
         {t("chartSummary", { open, inProgress, closed })}
       </p>
-      <div className="pixel-chart flex h-full w-full items-center justify-center" aria-hidden="true">
+      <div className="pixel-chart flex h-full w-full cursor-pointer items-center justify-center [&_.recharts-wrapper]:!cursor-pointer" aria-hidden="true">
         <ResponsiveContainer width="100%" height={chartHeight}>
           <BarChart
             data={data}
@@ -252,7 +272,7 @@ const ChartInner = ({
               }}
             />
             <Tooltip
-              cursor={{ fill: "hsl(var(--muted) / 0.2)" }}
+              cursor={<ChartHoverHighlight />}
               content={<PixelTooltip typography={typography} />}
             />
             <Bar

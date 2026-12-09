@@ -10,7 +10,7 @@ const SummaryHeader = () => {
       <SectionHeading
         title={t("blogSummary")}
         align="left"
-        titleClassName="font-rounded-display font-semibold tracking-[-0.02em]"
+        titleClassName="inline-block origin-center cursor-pointer font-rounded-display font-semibold tracking-[-0.02em] transition-transform duration-200 hover:scale-[1.03] motion-reduce:hover:scale-100"
         variant="plain"
       />
     </div>
