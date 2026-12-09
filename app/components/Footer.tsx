@@ -42,6 +42,9 @@ interface FooterContactLink extends FooterLink {
   icon: ReactNode
 }
 
+const footerLinkClassName =
+  "group relative flex items-center rounded-xl border-2 border-transparent px-3 py-2.5 transition-colors duration-200 after:pointer-events-none after:absolute after:-bottom-0.5 after:-left-0.5 after:-right-0.5 after:h-px after:bg-border/60 after:content-[''] hover:border-[#fcc31e] hover:after:opacity-0 focus-visible:border-[#fcc31e] focus-visible:outline-none focus-visible:after:opacity-0"
+
 export default function Footer() {
   const t = useTranslations("footer")
   const navT = useTranslations("nav")
@@ -93,8 +96,16 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
+                    aria-current={
+                      pathname === link.href || pathname.startsWith(`${link.href}/`)
+                        ? "page"
+                        : undefined
+                    }
                     className={cn(
-                      "group flex items-center justify-between border-b border-border/60 py-2.5 transition-colors duration-200 hover:border-primary/40"
+                      footerLinkClassName,
+                      "justify-between",
+                      (pathname === link.href || pathname.startsWith(`${link.href}/`)) &&
+                        "border-[#fcc31e] bg-[#fcc31e]/10 after:opacity-0",
                     )}
                   >
                     <span className="font-pixel text-sm uppercase tracking-[0.14em] text-foreground transition-colors duration-200 group-hover:text-primary sm:text-[15px]">
@@ -121,16 +132,16 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${link.label}: ${link.detail} (${t("externalLinkHint")})`}
-                  className="group flex items-center gap-3 border-b border-border/60 pb-3 transition-colors duration-200 hover:border-primary/40"
+                  className={cn(footerLinkClassName, "gap-3")}
                 >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center border-2 border-border/80 bg-background/60 text-muted-foreground transition-colors duration-200 group-hover:border-primary/50 group-hover:text-primary">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-2 border-border/80 bg-background/60 text-muted-foreground transition-colors duration-200 group-hover:border-[#fcc31e] group-hover:bg-[#fcc31e]/10 group-hover:text-[#fcc31e] group-focus-visible:border-[#fcc31e] group-focus-visible:bg-[#fcc31e]/10 group-focus-visible:text-[#fcc31e]">
                     {link.icon}
                   </span>
                   <span className="min-w-0">
-                    <span className="block font-pixel text-sm uppercase tracking-[0.14em] text-foreground sm:text-[15px]">
+                    <span className="block font-pixel text-sm uppercase tracking-[0.14em] text-foreground transition-colors duration-200 group-hover:text-primary group-focus-visible:text-primary sm:text-[15px]">
                       {link.label}
                     </span>
-                    <span className="font-pixel mt-1 block break-all text-sm text-muted-foreground sm:break-normal sm:text-base">
+                    <span className="font-pixel mt-1 block break-all text-sm text-muted-foreground transition-colors duration-200 group-hover:text-primary group-focus-visible:text-primary sm:break-normal sm:text-base">
                       {link.detail}
                     </span>
                   </span>
@@ -138,16 +149,16 @@ export default function Footer() {
               ))}
               <NextLink
                 href="mailto:jie.craft@outlook.com"
-                className="group flex items-center gap-3 border-b border-border/60 pb-3 transition-colors duration-200 hover:border-primary/40"
+                className={cn(footerLinkClassName, "gap-3")}
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center border-2 border-border/80 bg-background/60 text-muted-foreground transition-colors duration-200 group-hover:border-primary/50 group-hover:text-primary">
-                  <PixelMailIcon className="h-4 w-4 text-primary sm:h-5 sm:w-5" />
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-2 border-border/80 bg-background/60 text-primary transition-colors duration-200 group-hover:border-[#fcc31e] group-hover:bg-[#fcc31e]/10 group-hover:text-[#fcc31e] group-focus-visible:border-[#fcc31e] group-focus-visible:bg-[#fcc31e]/10 group-focus-visible:text-[#fcc31e]">
+                  <PixelMailIcon className="h-4 w-4 sm:h-5 sm:w-5" />
                 </span>
                 <span className="min-w-0">
-                  <span className="block font-pixel text-sm uppercase tracking-[0.14em] text-foreground sm:text-[15px]">
+                  <span className="block font-pixel text-sm uppercase tracking-[0.14em] text-foreground transition-colors duration-200 group-hover:text-primary group-focus-visible:text-primary sm:text-[15px]">
                     Email
                   </span>
-                <span className="font-pixel mt-1 block break-all text-sm text-muted-foreground sm:break-normal sm:text-base">
+                <span className="font-pixel mt-1 block break-all text-sm text-muted-foreground transition-colors duration-200 group-hover:text-primary group-focus-visible:text-primary sm:break-normal sm:text-base">
                   jie.craft@outlook.com
                 </span>
                 </span>

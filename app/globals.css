@@ -674,7 +674,7 @@ html[data-motion-level="limited"] .wind__lane {
   }
 
   .retro-select {
-    @apply min-h-11 border-2 border-input bg-background/80 px-3 py-2 font-pixel text-[10px] uppercase tracking-[0.18em] text-foreground focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+    @apply min-h-11 border-2 border-input bg-background/80 px-3 py-2 font-pixel text-[10px] uppercase tracking-[0.18em] text-foreground focus:border-primary focus:outline-none;
   }
 
   .pixelated {
