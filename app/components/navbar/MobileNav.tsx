@@ -63,7 +63,7 @@ const MobileNav = () => {
             aria-controls="mobile-site-navigation"
             aria-expanded={isMenuOpen}
             className={cn(
-              "shadow-none",
+              "rounded-xl shadow-none",
               isMenuOpen &&
                 "!border-[#fcc31e] !bg-[#fcc31e]/10 !text-foreground",
             )}
@@ -97,7 +97,7 @@ const MobileNav = () => {
                 asChild
                 active={link.href === currentPath}
                 variant="dropdown"
-                className="w-full"
+                className="w-full rounded-xl"
               >
                 <Link
                   href={link.href}

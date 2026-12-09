@@ -59,7 +59,7 @@
 .pill {
   display: inline-grid;
   gap: 0.15rem;
-  border-radius: 0;
+  border-radius: 0.75rem;
   border: 1px solid color-mix(in srgb, var(--accent) 18%, hsl(var(--border)));
   background: hsl(var(--background));
   padding: 0.72rem 0.95rem;
@@ -103,7 +103,7 @@
 .scoreCard {
   display: grid;
   gap: 0.8rem;
-  border-radius: 0;
+  border-radius: 0.75rem;
   border: 1px solid color-mix(in srgb, var(--accent) 10%, hsl(var(--border)));
   background: hsl(var(--background));
   padding: 0.95rem;
@@ -239,7 +239,7 @@
 }
 
 .segmentedButton {
-  border-radius: 0;
+  border-radius: 0.75rem;
   border: 1px solid color-mix(in srgb, var(--accent) 18%, hsl(var(--border)));
   background: hsl(var(--background));
   padding: 0.65rem 0.9rem;

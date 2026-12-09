@@ -62,7 +62,7 @@ const NavLinks = () => {
     <ul className={cn("flex flex-wrap items-center gap-4", "relative top-1")}>
       {links.map((link) => (
         <li key={link.href}>
-          <NavItem asChild active={link.href === currentPath} variant="desktop">
+          <NavItem asChild active={link.href === currentPath} variant="desktop" className="rounded-xl">
             <Link
               className={styledTag(link)}
               href={link.href}

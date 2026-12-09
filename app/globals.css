@@ -846,7 +846,7 @@ html[data-motion-level="limited"] .wind__lane {
   }
 
   .ai-lab-pixel-button {
-    @apply inline-flex items-center justify-center border-2 border-transparent bg-transparent font-medium uppercase text-muted-foreground transition-colors duration-200;
+    @apply inline-flex items-center justify-center rounded-xl border-2 border-transparent bg-transparent font-medium uppercase text-muted-foreground transition-colors duration-200;
     letter-spacing: 0.18em;
   }
 
@@ -939,7 +939,7 @@ html[data-motion-level="limited"] .wind__lane {
   }
 
   .ai-lab-pixel-menu-item {
-    @apply flex min-h-11 w-full items-center gap-3 border-2 border-transparent bg-transparent px-3 py-2 text-left text-foreground transition-colors duration-200;
+    @apply flex min-h-11 w-full items-center gap-3 rounded-xl border-2 border-transparent bg-transparent px-3 py-2 text-left text-foreground transition-colors duration-200;
   }
 
   .ai-lab-pixel-menu-item:hover {

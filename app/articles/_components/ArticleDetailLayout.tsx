@@ -52,7 +52,7 @@ export default function ArticleDetailLayout({ article }: ArticleDetailLayoutProp
           <button
             ref={sidebarTriggerRef}
             onClick={() => setSidebarOpen((s) => !s)}
-            className="flex h-12 w-12 items-center justify-center border-2 border-border/70 bg-background/90 text-foreground shadow-[var(--shadow-elevated)] backdrop-blur-sm transition-colors hover:border-primary/60 hover:bg-primary/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+            className="flex h-12 w-12 items-center justify-center rounded-xl border-2 border-border/70 bg-background/90 text-foreground shadow-[var(--shadow-elevated)] backdrop-blur-sm transition-colors hover:border-primary/60 hover:bg-primary/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
             aria-label={sidebarOpen ? "关闭目录" : "打开目录"}
             aria-expanded={sidebarOpen}
             aria-controls="article-toc-sidebar"

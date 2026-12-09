@@ -3,6 +3,7 @@
 import { useLocale, useTranslations } from "next-intl"
 import { usePathname, useRouter } from "@/app/i18n/navigation"
 import { NavTextButton } from "../system/NavTextButton"
+import { cn } from "@/lib/utils"
 
 interface LanguageToggleProps {
   className?: string
@@ -20,7 +21,7 @@ const LanguageToggle = ({ className }: LanguageToggleProps) => {
     <NavTextButton
       onClick={() => router.replace(pathname, { locale: toggleLocale })}
       type="button"
-      className={className}
+      className={cn("rounded-xl", className)}
     >
       {t("language")}
     </NavTextButton>

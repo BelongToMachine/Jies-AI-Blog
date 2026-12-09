@@ -74,7 +74,7 @@ const ThemeToggle = ({ className }: ThemeToggleProps) => {
       onClick={() => setColorMode(nextMode)}
       type="button"
       tone="nav"
-      className={cn("theme-toggle", className)}
+      className={cn("theme-toggle rounded-xl", className)}
     >
       {colorMode === "light"
         ? <PixelSun />

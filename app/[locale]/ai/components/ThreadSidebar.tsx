@@ -98,7 +98,7 @@ export default function ThreadSidebar({
                       : { opacity: 0, scale: 0.95 }
                   }
                   className={cn(
-                    "group relative border-2 transition-colors duration-200",
+                    "group relative rounded-xl border-2 transition-colors duration-200",
                     isActive
                       ? "ai-lab-pixel-button--active"
                       : "border-transparent hover:border-border hover:bg-accent/60",

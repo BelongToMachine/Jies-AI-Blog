@@ -24,7 +24,7 @@ export default async function ProjectsSection() {
       </div>
 
       <div className="relative">
-        <div className="pointer-events-none absolute bottom-0 left-[27px] top-0 w-[2px] bg-border/90 sm:left-[35px] md:left-[43px]" />
+        <div className="pointer-events-none absolute bottom-0 left-[28px] top-0 w-[2px] -translate-x-1/2 bg-border/90 sm:left-[36px] md:left-[44px] md:w-[3px]" />
         <div className="relative z-10 space-y-5">
           <ProjectTimelineCard
             period={t("stateStreet.period")}
@@ -89,31 +89,32 @@ function ProjectTimelineCard({
   return (
     <div className="grid grid-cols-[56px_minmax(0,1fr)] items-stretch gap-4 sm:grid-cols-[72px_minmax(0,1fr)] sm:gap-5 md:grid-cols-[88px_minmax(0,1fr)] md:gap-6">
       <div className="relative flex justify-center">
-        <div className="absolute bottom-0 left-1/2 top-0 w-[2px] -translate-x-1/2 bg-border/90 md:w-[3px]" />
-      <Image
-        src={logoSrc}
-        alt=""
-        width={36}
-        height={36}
-        className="hero-interactive relative z-30 mt-6 h-9 w-9 origin-center transition-transform hover:scale-[1.095] active:scale-[1.12] motion-reduce:hover:scale-100 motion-reduce:active:scale-100 md:mt-8 md:h-10 md:w-10"
-        aria-hidden="true"
-      />
+        <div className="hero-interactive relative z-30 mt-5 flex h-11 w-11 shrink-0 origin-center items-center justify-center overflow-hidden rounded-[14px] border-2 border-border bg-background transition-transform hover:scale-[1.095] active:scale-[1.12] motion-reduce:hover:scale-100 motion-reduce:active:scale-100 md:mt-7 md:h-12 md:w-12">
+          <Image
+            src={logoSrc}
+            alt=""
+            width={40}
+            height={40}
+            className="h-full w-full object-cover"
+            aria-hidden="true"
+          />
+        </div>
       </div>
 
       <div className="group relative min-w-0">
-        {/* Left border and tail share one path, so no rectangular border segment exists behind the tail. */}
+        {/* Draw the left edge and tail as one continuous line. */}
         <svg
           aria-hidden="true"
-          className="pointer-events-none absolute -left-10 top-0 z-20 h-full w-[43px] overflow-hidden sm:hidden"
+          className="pointer-events-none absolute -left-10 top-0 z-20 h-full w-[54px] overflow-visible [clip-path:inset(0_0_12px_0)] sm:hidden"
         >
           <path
-            d="M41.5 34 L14 42 L41.5 50 Z"
+            d="M40 34 L14 42 L40 50 Z"
             fill="hsl(var(--card) / 0.88)"
             stroke="none"
           />
           <path
             className="stroke-border transition-colors duration-200 group-hover:stroke-primary/40"
-            d="M41.5 0 V34 L14 42 L41.5 50 V5000"
+            d="M52 1.5 Q41.5 1.5 41.5 12 V34 L14 42 L41.5 50 V5000"
             fill="none"
             strokeWidth={3}
             strokeLinejoin="miter"
@@ -122,16 +123,16 @@ function ProjectTimelineCard({
         </svg>
         <svg
           aria-hidden="true"
-          className="pointer-events-none absolute -left-10 top-0 z-20 hidden h-full w-[43px] overflow-hidden sm:block md:hidden"
+          className="pointer-events-none absolute -left-10 top-0 z-20 hidden h-full w-[54px] overflow-visible [clip-path:inset(0_0_12px_0)] sm:block md:hidden"
         >
           <path
-            d="M41.5 34 L2 42 L41.5 50 Z"
+            d="M40 34 L2 42 L40 50 Z"
             fill="hsl(var(--card) / 0.88)"
             stroke="none"
           />
           <path
             className="stroke-border transition-colors duration-200 group-hover:stroke-primary/40"
-            d="M41.5 0 V34 L2 42 L41.5 50 V5000"
+            d="M52 1.5 Q41.5 1.5 41.5 12 V34 L2 42 L41.5 50 V5000"
             fill="none"
             strokeWidth={3}
             strokeLinejoin="miter"
@@ -140,24 +141,36 @@ function ProjectTimelineCard({
         </svg>
         <svg
           aria-hidden="true"
-          className="pointer-events-none absolute -left-10 top-0 z-20 hidden h-full w-[43px] overflow-hidden md:block"
+          className="pointer-events-none absolute -left-10 top-0 z-20 hidden h-full w-[54px] overflow-visible [clip-path:inset(0_0_12px_0)] md:block"
         >
           <path
-            d="M41.5 52 L1.5 60 L41.5 68 Z"
+            d="M40 52 L1.5 60 L40 68 Z"
             fill="hsl(var(--card) / 0.88)"
             stroke="none"
           />
           <path
             className="stroke-border transition-colors duration-200 group-hover:stroke-primary/40"
-            d="M41.5 0 V52 L1.5 60 L41.5 68 V5000"
+            d="M52 1.5 Q41.5 1.5 41.5 12 V52 L1.5 60 L41.5 68 V5000"
             fill="none"
             strokeWidth={3}
             strokeLinejoin="miter"
+            strokeLinecap="butt"
+          />
+        </svg>
+        <svg
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-10 bottom-0 z-20 h-3 w-[54px] overflow-visible"
+        >
+          <path
+            className="stroke-border transition-colors duration-200 group-hover:stroke-primary/40"
+            d="M41.5 0 Q41.5 10.5 52 10.5"
+            fill="none"
+            strokeWidth={3}
             strokeLinecap="butt"
           />
         </svg>
 
-        <article className="relative z-10 cursor-pointer overflow-visible border-[3px] border-l-transparent border-r-border border-y-border bg-card/88 px-5 py-6 transition-colors duration-200 group-hover:border-r-primary/40 group-hover:border-y-primary/40 md:px-8 md:py-8 lg:px-10 lg:py-10">
+        <article className="relative z-10 cursor-pointer overflow-visible rounded-xl border-[3px] border-l-transparent border-r-border border-y-border bg-card/88 px-5 py-6 transition-colors duration-200 group-hover:border-r-primary/40 group-hover:border-y-primary/40 md:px-8 md:py-8 lg:px-10 lg:py-10">
         <div className="border-b border-border/60 pb-5">
           <div className="space-y-4">
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-2 md:flex-nowrap">
@@ -181,7 +194,7 @@ function ProjectTimelineCard({
                 {tags.map((tag) => (
                   <span
                     key={tag}
-                    className="hero-interactive inline-flex origin-center items-center border-2 border-primary/30 bg-primary/[0.04] px-2.5 py-1.5 font-pixel text-[10px] font-medium uppercase leading-none tracking-[0.18em] text-primary transition-[transform,background-color,border-color,color] hover:scale-[1.03] hover:border-primary/70 hover:bg-primary/[0.09] hover:text-foreground active:scale-[1.08] motion-reduce:hover:scale-100 motion-reduce:active:scale-100"
+                    className="hero-interactive inline-flex origin-center items-center rounded-xl border-2 border-primary/30 bg-primary/[0.04] px-2.5 py-1.5 font-pixel text-[10px] font-medium uppercase leading-none tracking-[0.18em] text-primary transition-[transform,background-color,border-color,color] hover:scale-[1.03] hover:border-primary/70 hover:bg-primary/[0.09] hover:text-foreground active:scale-[1.08] motion-reduce:hover:scale-100 motion-reduce:active:scale-100"
                   >
                     {tag}
                   </span>

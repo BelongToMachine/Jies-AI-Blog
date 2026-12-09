@@ -243,7 +243,7 @@ export default function LiveDistanceCard() {
                     setSelectedDevLocation(preset.id)
                   }}
                   className={cn(
-                    "border px-2 py-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50",
+                    "rounded-[0.5rem] border px-2 py-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50",
                     isSelected
                       ? "border-[#fcc31e] bg-[#fcc31e]/15 text-foreground"
                       : "border-border/60 bg-background/60 text-muted-foreground hover:border-primary/60 hover:text-foreground",
@@ -262,7 +262,7 @@ export default function LiveDistanceCard() {
                 setSelectedDevLocation(null)
               }}
               className={cn(
-                "border px-2 py-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50",
+                "rounded-[0.5rem] border px-2 py-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50",
                 selectedDevLocation === null
                   ? "border-primary/70 bg-primary/10 text-foreground"
                   : "border-border/60 bg-background/60 text-muted-foreground hover:border-primary/60 hover:text-foreground",
