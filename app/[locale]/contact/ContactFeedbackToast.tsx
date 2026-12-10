@@ -27,7 +27,7 @@ export function ContactFeedbackToast({
     <div
       aria-live={isSuccess ? "polite" : "assertive"}
       role={isSuccess ? "status" : "alert"}
-      className={`pointer-events-auto w-[min(26rem,calc(100vw-2rem))] border-2 border-border bg-card shadow-[var(--shadow-overlay)] transition-[opacity,transform] duration-200 ease-out ${
+      className={`pointer-events-auto w-[min(26rem,calc(100vw-2rem))] overflow-hidden rounded-xl border-2 border-border bg-card shadow-[var(--shadow-overlay)] transition-[opacity,transform] duration-200 ease-out ${
         notification.visible
           ? "translate-y-0 opacity-100"
           : "-translate-y-2 opacity-0"
@@ -40,7 +40,7 @@ export function ContactFeedbackToast({
       />
       <div className="panel-grid grid grid-cols-[2.25rem_minmax(0,1fr)_2rem] items-start gap-3 px-3 py-3">
         <div
-          className={`flex h-11 w-11 items-center justify-center border ${
+          className={`flex h-11 w-11 items-center justify-center rounded-xl border ${
             isSuccess
               ? "border-[hsl(var(--signal-green)/0.6)] bg-[hsl(var(--signal-green)/0.12)] text-[hsl(var(--signal-green))]"
               : "border-destructive/60 bg-destructive/10 text-danger"
@@ -62,7 +62,7 @@ export function ContactFeedbackToast({
         <button
           type="button"
           onClick={() => toast.dismiss(notification.id)}
-          className="flex h-11 w-11 items-center justify-center border border-border/80 text-muted-foreground transition-colors duration-200 hover:border-primary hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
+          className="flex h-11 w-11 items-center justify-center rounded-xl border border-border/80 text-muted-foreground transition-colors duration-200 hover:border-[#fcc31e] hover:bg-[#fcc31e]/[0.06] hover:text-foreground focus-visible:border-[#fcc31e] focus-visible:outline-none"
           aria-label={dismissLabel}
         >
           <X className="h-3.5 w-3.5" strokeWidth={2.5} />

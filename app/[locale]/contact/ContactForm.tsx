@@ -26,10 +26,19 @@ interface GeneratedEmail {
 type FeedbackTone = "success" | "error"
 
 const contactCardClass =
-  "pixel-panel panel-grid overflow-hidden border border-border/80 bg-card/88 backdrop-blur-sm"
+  "group/contact pixel-panel panel-grid cursor-pointer overflow-hidden rounded-xl border border-border/80 bg-card/88 backdrop-blur-sm transition-[transform,border-color] duration-200 hover:z-10 hover:scale-[1.015] hover:!border-[#fcc31e] motion-reduce:hover:scale-100"
 
 const contactCardHeaderClass =
-  "border-b border-border/70 px-4 py-3.5 sm:px-5 sm:py-4"
+  "border-b border-border/70 px-4 py-3.5 transition-colors duration-200 group-hover/contact:border-[#fcc31e] sm:px-5 sm:py-4"
+
+const contactCardIconClass =
+  "h-4 w-4 text-primary transition-colors duration-200 group-hover/contact:text-[#fcc31e]"
+
+const contactFieldClass =
+  "cursor-text rounded-xl border-2 placeholder:text-muted-foreground/60 hover:border-[#fcc31e] focus-visible:border-[#fcc31e] focus-visible:ring-0 focus-visible:ring-offset-0 aria-[invalid=true]:border-destructive aria-[invalid=true]:hover:border-destructive aria-[invalid=true]:focus-visible:border-destructive"
+
+const contactFieldHoverClass =
+  "transition-[transform,border-color,box-shadow,background-color] duration-200 hover:scale-[1.015] motion-reduce:hover:scale-100"
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -265,7 +274,7 @@ export default function ContactForm() {
           >
             {hasAttemptedGenerate && !canGenerate && generateErrorMessage ? (
               <p
-                className="border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-danger"
+                className="rounded-xl border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-danger"
                 role="alert"
               >
                 {generateErrorMessage}
@@ -276,7 +285,7 @@ export default function ContactForm() {
             <section className={contactCardClass}>
               <header className={contactCardHeaderClass}>
                 <div className="flex items-center gap-2">
-                  <User className="h-4 w-4 text-primary" aria-hidden="true" />
+                  <User className={contactCardIconClass} aria-hidden="true" />
                   <h2
                     id="contact-info-heading"
                     className="text-xs font-semibold uppercase tracking-[0.15em] text-foreground"
@@ -304,6 +313,7 @@ export default function ContactForm() {
                 >
                   <Input
                     ref={nameRef}
+                    className={contactFieldClass}
                     id="contact-name"
                     name="name"
                     autoComplete="name"
@@ -329,6 +339,7 @@ export default function ContactForm() {
                 >
                   <Input
                     id="contact-company"
+                    className={contactFieldClass}
                     name="company"
                     autoComplete="organization"
                     placeholder={t("companyPlaceholder")}
@@ -363,11 +374,7 @@ export default function ContactForm() {
                       showEmailError ? "contact-email-error" : undefined
                     }
                     aria-invalid={showEmailError}
-                    className={
-                      showEmailError
-                        ? "border-destructive focus-visible:border-destructive focus-visible:ring-destructive/40"
-                        : undefined
-                    }
+                    className={contactFieldClass}
                   />
                 </InputWithIcon>
                 <InputWithIcon
@@ -378,6 +385,7 @@ export default function ContactForm() {
                 >
                   <Input
                     id="contact-business"
+                    className={contactFieldClass}
                     name="business"
                     placeholder={t("businessPlaceholder")}
                     maxLength={200}
@@ -393,7 +401,7 @@ export default function ContactForm() {
               <header className={contactCardHeaderClass}>
                 <div className="flex items-center gap-2">
                   <MessageSquare
-                    className="h-4 w-4 text-primary"
+                    className={contactCardIconClass}
                     aria-hidden="true"
                   />
                   <h2
@@ -427,7 +435,7 @@ export default function ContactForm() {
                       ? "contact-message-error"
                       : undefined
                   }
-                  className={`min-h-[100px] ${hasAttemptedGenerate && !customPrompt.trim() ? "border-destructive focus-visible:border-destructive focus-visible:ring-destructive/40" : ""}`}
+                  className={`${contactFieldClass} ${contactFieldHoverClass} min-h-[100px]`}
                   placeholder={t("customPromptPlaceholder")}
                   maxLength={500}
                   value={customPrompt}
@@ -450,7 +458,7 @@ export default function ContactForm() {
               type="submit"
               disabled={isGenerating}
               aria-busy={isGenerating}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-border/60 bg-background/80 px-5 py-3 text-sm font-medium text-foreground backdrop-blur-sm transition-colors duration-200 hover:border-primary/50 hover:bg-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-40"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-border/60 bg-background/80 px-5 py-3 text-sm font-medium text-foreground backdrop-blur-sm transition-colors duration-200 hover:border-[#fcc31e] hover:bg-[#fcc31e]/[0.06] focus-visible:border-[#fcc31e] focus-visible:outline-none disabled:pointer-events-none disabled:opacity-40"
             >
               {isGenerating ? (
                 <>
@@ -489,7 +497,7 @@ export default function ContactForm() {
                 <header
                   className={`${contactCardHeaderClass} flex items-center gap-2`}
                 >
-                  <Pencil className="h-4 w-4 text-primary" aria-hidden="true" />
+                  <Pencil className={contactCardIconClass} aria-hidden="true" />
                   <h2
                     id="contact-preview-heading"
                     className="text-xs font-semibold uppercase tracking-[0.15em] text-foreground"
@@ -513,6 +521,7 @@ export default function ContactForm() {
                       </label>
                       <Input
                         ref={subjectRef}
+                        className={`${contactFieldClass} ${contactFieldHoverClass}`}
                         id="contact-subject"
                         name="subject"
                         required
@@ -560,7 +569,7 @@ export default function ContactForm() {
                             ? "contact-body-error"
                             : undefined
                         }
-                        className="min-h-[260px]"
+                        className={`${contactFieldClass} ${contactFieldHoverClass} min-h-[260px]`}
                         maxLength={5000}
                         value={editedBody}
                         onChange={(e) => setEditedBody(e.target.value)}
@@ -591,7 +600,7 @@ export default function ContactForm() {
 
               {hasAttemptedSend && !canSend && sendErrorMessage ? (
                 <p
-                  className="border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-danger"
+                  className="rounded-xl border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-danger"
                   role="alert"
                 >
                   {sendErrorMessage}
@@ -603,7 +612,7 @@ export default function ContactForm() {
                 type="submit"
                 disabled={!generated || isSending}
                 aria-busy={isSending}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-primary/40 bg-primary/10 px-5 py-3 text-sm font-medium text-primary backdrop-blur-sm transition-colors duration-200 hover:border-primary/60 hover:bg-primary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-40"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-primary/40 bg-primary/10 px-5 py-3 text-sm font-medium text-primary backdrop-blur-sm transition-colors duration-200 hover:border-[#fcc31e] hover:bg-[#fcc31e]/[0.06] hover:text-foreground focus-visible:border-[#fcc31e] focus-visible:outline-none disabled:pointer-events-none disabled:opacity-40"
               >
                 {isSending ? (
                   <>
@@ -668,7 +677,7 @@ function InputWithIcon({
           </span>
         ) : null}
       </label>
-      <div className="relative">
+      <div className="relative transition-transform duration-200 hover:scale-[1.015] motion-reduce:hover:scale-100">
         <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-muted-foreground">
           {icon}
         </div>
