@@ -13,6 +13,9 @@ interface Props {
   params: { locale: string }
 }
 
+const badgeHoverClass =
+  "hero-interactive origin-center rounded-xl transition-[transform,background-color,border-color,color] hover:scale-[1.03] hover:text-foreground active:scale-[1.08] motion-reduce:hover:scale-100 motion-reduce:active:scale-100"
+
 export default async function ArticlesPage({ params }: Props) {
   const t = await getTranslations({ locale: params.locale, namespace: "blogs" })
   const articles = await getMdxArticleList(params.locale)
@@ -36,17 +39,30 @@ export default async function ArticlesPage({ params }: Props) {
             <Link
               key={article.slug}
               href={`/articles/${article.slug}`}
-              className="pixel-corners group"
+              className="panel-grid group block rounded-xl border-[3px] border-border bg-background/85 p-6 shadow-[var(--shadow-elevated)] transition-[transform,border-color] duration-200 hover:scale-[1.01] hover:border-[#fcc31e] focus-visible:border-[#fcc31e] focus-visible:outline-none motion-reduce:hover:scale-100"
             >
               <div className="flex flex-col gap-4">
                 <div className="flex flex-wrap items-center gap-3">
-                  <RetroBadge tone="primary">
+                  <RetroBadge
+                    tone="primary"
+                    className={`${badgeHoverClass} hover:border-primary/70 hover:bg-primary/[0.09]`}
+                  >
                     {article.category
                       ? t(`category.${article.category}`)
                       : t("mdxBadge")}
                   </RetroBadge>
-                  <RetroBadge tone="neutral">{article.locale}</RetroBadge>
-                  <RetroBadge tone="amber">{article.publishedOn}</RetroBadge>
+                  <RetroBadge
+                    tone="neutral"
+                    className={`${badgeHoverClass} hover:border-foreground/40 hover:bg-muted`}
+                  >
+                    {article.locale}
+                  </RetroBadge>
+                  <RetroBadge
+                    tone="amber"
+                    className={`${badgeHoverClass} hover:bg-[hsl(var(--signal-amber)/0.2)]`}
+                  >
+                    {article.publishedOn}
+                  </RetroBadge>
                 </div>
                 <h2 className="mdx-index-card-title font-pixel text-xl tracking-[0.04em] text-foreground transition-colors group-hover:text-primary md:text-2xl">
                   {article.title}

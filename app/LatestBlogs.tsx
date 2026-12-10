@@ -40,7 +40,7 @@ const LatestBlogs = async () => {
         {recent.map((article) => (
           <div
             key={article.slug}
-            className="pixel-panel !shadow-none cursor-pointer rounded-xl flex w-full min-w-0 flex-col gap-3 border border-border/70 bg-background/70 px-3 py-3.5 sm:px-4 sm:py-4 md:flex-row md:items-start md:justify-between md:gap-4 lg:items-center"
+            className="pixel-panel !shadow-none cursor-pointer rounded-xl flex w-full min-w-0 flex-col gap-3 border border-border/70 bg-background/70 px-3 py-3.5 transition-[transform,border-color] duration-200 hover:z-10 hover:scale-[1.015] hover:!border-[#fcc31e] focus-within:!border-[#fcc31e] motion-reduce:hover:scale-100 sm:px-4 sm:py-4 md:flex-row md:items-start md:justify-between md:gap-4 lg:items-center"
           >
             <div className="flex min-w-0 flex-1 flex-col gap-2">
               <Link
