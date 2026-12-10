@@ -77,7 +77,7 @@ export default function ArticlePickerModal({
         aria-labelledby={titleId}
         aria-describedby={descriptionId}
         tabIndex={-1}
-        className="w-full max-w-[760px] border-2 border-border bg-background px-5 py-5 shadow-[0_24px_64px_hsl(var(--background)/0.5)] md:px-6 md:py-6"
+        className="w-full max-w-[760px] rounded-xl border-2 border-border bg-background px-5 py-5 shadow-[0_24px_64px_hsl(var(--background)/0.5)] md:px-6 md:py-6"
       >
         <div className="mb-5 flex items-start justify-between gap-4">
           <div className="space-y-2">
@@ -99,7 +99,7 @@ export default function ArticlePickerModal({
           </button>
         </div>
 
-        <div className="mb-4 flex items-center gap-3 border-2 border-border bg-background px-3">
+        <div className="mb-4 flex items-center gap-3 rounded-xl border-2 border-border bg-background px-3 transition-colors duration-200 hover:border-[#fcc31e] focus-within:border-[#fcc31e]">
           <Search aria-hidden="true" className="h-4 w-4 shrink-0 text-muted-foreground" />
           <label id={searchLabelId} className="sr-only" htmlFor="article-picker-search">
             {locale.startsWith("zh") ? "搜索文章" : "Search articles"}
@@ -134,7 +134,7 @@ export default function ArticlePickerModal({
               ))}
             </div>
           ) : (
-            <div className="border-2 border-border/70 px-4 py-8 text-center">
+            <div className="rounded-xl border-2 border-border/70 px-4 py-8 text-center">
               <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
                 {emptyLabel}
               </p>

@@ -23,7 +23,6 @@
     "assistantResponseReady": "The assistant response is complete.",
     "externalLinkHint": "opens in a new tab",
     "toolError": "Tool error",
-    "tokenCountLabel": "tokens",
     "textPromptPlaceholder": "Ask about project context, technical choices, interface details, article ideas, or what Jie is exploring lately...",
     "imagePromptPlaceholder": "Explain what the screenshot shows and what you want to know about Jie's work or this portfolio...",
     "imageLabel": "Reference image",

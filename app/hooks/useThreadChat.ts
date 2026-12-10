@@ -4,7 +4,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { useChat } from "@ai-sdk/react"
 import { type UIMessage } from "ai"
 import { useGlobalChatRuntime } from "@/app/context/GlobalChatRuntimeContext"
-import { estimateTokens, type TokenEstimate } from "@/lib/ai/token-estimate"
 
 interface UseThreadChatOptions {
   threadId: string
@@ -96,15 +95,6 @@ export function useThreadChat({
     }
   }, [isBusy])
 
-  const estimateInputTokens = useCallback(
-    (pendingInput: string): TokenEstimate =>
-      estimateTokens({
-        messages,
-        pendingInput,
-      }),
-    [messages],
-  )
-
   return {
     chat,
     messages,
@@ -114,6 +104,5 @@ export function useThreadChat({
     stop,
     isBusy,
     slowPhase,
-    estimateInputTokens,
   }
 }

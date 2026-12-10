@@ -56,7 +56,7 @@ function PendingArtifactState({
   description: string
 }) {
   return (
-    <div className="space-y-5 border-2 border-dashed border-primary/28 bg-background/78 p-5 shadow-[inset_0_0_0_1px_hsl(var(--background)/0.18)]">
+    <div className="space-y-5 rounded-xl border-2 border-dashed border-primary/28 bg-background/78 p-5 shadow-[inset_0_0_0_1px_hsl(var(--background)/0.18)] transition-colors duration-200 hover:border-primary/50">
       <div className="space-y-2">
         <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
           {label}

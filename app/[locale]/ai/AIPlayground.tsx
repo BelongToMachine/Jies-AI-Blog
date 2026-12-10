@@ -26,8 +26,6 @@ import {
 import { cn } from "@/lib/utils"
 import { useFocusTrap } from "@/app/hooks/useFocusTrap"
 import { useAdaptiveMotion } from "@/app/hooks/useAdaptiveMotion"
-import type { TokenEstimate } from "@/lib/ai/token-estimate"
-import { formatTokenCount } from "@/lib/ai/token-estimate"
 import { ClientComponent } from "@/app/packages/ClientComponent"
 import ArtifactRenderer from "@/app/components/ai-workspace/ArtifactRenderer"
 import PixelMenuIcon from "@/app/components/system/PixelMenuIcon"
@@ -253,7 +251,7 @@ function InlineToolResult({
         </span>
       </div>
 
-      <div className="ai-lab-inline-artifact border border-border/45 bg-background/72 px-4 py-4 shadow-[0_8px_24px_hsl(var(--background)/0.08)] md:px-5 md:py-5">
+      <div className="ai-lab-inline-artifact rounded-xl border border-border/45 bg-background/72 px-4 py-4 shadow-[0_8px_24px_hsl(var(--background)/0.08)] transition-colors duration-200 hover:border-primary/50 md:px-5 md:py-5">
         <ArtifactRenderer artifact={artifact} />
       </div>
     </div>
@@ -280,7 +278,7 @@ function ChatCodeBlock({
     CODE_LANGUAGE_ALIAS_MAP[language.toLowerCase()] ?? language.toLowerCase()
 
   return (
-    <div className={cn("overflow-hidden border border-border/70", className)}>
+    <div className={cn("overflow-hidden rounded-xl border border-border/70 transition-colors duration-200 hover:border-primary/50", className)}>
       <div
         className="flex h-10 items-center justify-between border-b border-border/70 px-4"
         style={{ background: taskbarBg }}
@@ -411,7 +409,7 @@ function MarkdownRenderer({
         ),
         hr: () => <hr className="my-5 border-t border-border/40" />,
         blockquote: ({ children }) => (
-          <blockquote className="border-l border-primary/40 bg-primary/[0.04] py-2 pl-3 pr-2 text-[11px] leading-6 tracking-[0.04em] text-muted-foreground md:text-[12px]">
+          <blockquote className="rounded-xl border-l border-primary/40 bg-primary/[0.04] py-2 pl-3 pr-2 text-[11px] leading-6 tracking-[0.04em] text-muted-foreground md:text-[12px]">
             {children}
           </blockquote>
         ),
@@ -434,21 +432,21 @@ function MarkdownRenderer({
 
           if (!inline) {
             return (
-              <pre className="my-4 overflow-x-auto border border-border/70 bg-muted/35 p-4 font-mono text-[12px] leading-6 text-foreground">
+              <pre className="my-4 overflow-x-auto rounded-xl border border-border/70 bg-muted/35 p-4 font-mono text-[12px] leading-6 text-foreground transition-colors duration-200 hover:border-primary/50">
                 <code>{code}</code>
               </pre>
             )
           }
 
           return (
-            <code className="border border-border/60 bg-muted/50 px-1.5 py-0.5 font-mono text-[11px] text-primary">
+            <code className="rounded-md border border-border/60 bg-muted/50 px-1.5 py-0.5 font-mono text-[11px] text-primary">
               {children}
             </code>
           )
         },
         table: ({ children }) => (
-          <div className="my-4 overflow-x-auto">
-            <table className="w-full border-collapse border border-border/70 text-[12px] md:text-[13px]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-border/70 transition-colors duration-200 hover:border-primary/50">
+            <table className="w-full border-collapse text-[12px] md:text-[13px]">
               {children}
             </table>
           </div>
@@ -644,7 +642,6 @@ const ChatComposer = React.memo(function ChatComposer({
   stop,
   isBusy,
   slowPhase,
-  estimateInputTokens,
   error,
   placeholder,
   loadingLabel,
@@ -656,13 +653,11 @@ const ChatComposer = React.memo(function ChatComposer({
   cancelLabel,
   shortcutHint,
   promptLabel,
-  tokensLabel,
 }: {
   sendMessage: (message: { text: string }) => Promise<void>
   stop: () => void
   isBusy: boolean
   slowPhase: "normal" | "slow" | "verySlow"
-  estimateInputTokens: (pendingInput: string) => TokenEstimate
   error?: Error | undefined
   placeholder: string
   loadingLabel: string
@@ -674,14 +669,9 @@ const ChatComposer = React.memo(function ChatComposer({
   cancelLabel: string
   shortcutHint: string
   promptLabel: string
-  tokensLabel: string
 }) {
   const [input, setInput] = useState("")
   const textareaRef = useRef<HTMLTextAreaElement>(null)
-  const tokenEstimate = useMemo(
-    () => estimateInputTokens(input),
-    [estimateInputTokens, input],
-  )
 
   const resizeTextarea = useCallback(() => {
     const textarea = textareaRef.current
@@ -724,8 +714,6 @@ const ChatComposer = React.memo(function ChatComposer({
     }
   }
 
-  const tokenText = `${formatTokenCount(tokenEstimate.estimatedPromptTokens)} ${tokensLabel}`
-
   return (
     <div
       className="ai-lab-composer w-full shrink-0 px-4 pb-4 pt-3 md:px-8 md:pb-6"
@@ -765,7 +753,7 @@ const ChatComposer = React.memo(function ChatComposer({
         ) : null}
 
         <form onSubmit={handleSubmit} aria-labelledby="ai-chat-prompt-label">
-          <div className="ai-lab-composer-shell flex min-h-[104px] items-end gap-4 border-2 border-border px-5 py-4 transition-[border-color,background-color] duration-200 focus-within:border-primary">
+          <div className="ai-lab-composer-shell flex min-h-[104px] items-end gap-4 rounded-xl border-2 border-border px-5 py-4 transition-[border-color,background-color] duration-200 hover:border-[#fcc31e] focus-within:border-[#fcc31e]">
             <label id="ai-chat-prompt-label" htmlFor="ai-chat-composer-input" className="sr-only">
               {promptLabel}
             </label>
@@ -775,7 +763,7 @@ const ChatComposer = React.memo(function ChatComposer({
               value={input}
               onChange={(event) => setInput(event.target.value)}
               placeholder={placeholder}
-              className="min-h-[64px] flex-1 resize-none border-0 bg-transparent p-0 text-[12px] leading-8 tracking-[0.02em] shadow-none focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background placeholder:tracking-[0.02em] placeholder:text-muted-foreground"
+              className="min-h-[64px] min-w-0 flex-1 resize-none border-0 bg-transparent p-0 text-[12px] leading-8 tracking-[0.02em] shadow-none focus-visible:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 placeholder:tracking-[0.02em] placeholder:text-muted-foreground"
               onKeyDown={(event) => {
                 if (event.key === "Enter" && !event.shiftKey) {
                   event.preventDefault()
@@ -792,7 +780,7 @@ const ChatComposer = React.memo(function ChatComposer({
               className={cn(
                 "ai-lab-pixel-button mb-1 h-12 min-w-[112px] shrink-0 border-border px-5 text-[10px] text-foreground",
                 input.trim() && !isBusy
-                  ? "ai-lab-pixel-button--active"
+                  ? "ai-lab-pixel-button--active border-[#fcc31e] bg-[#fcc31e]/10"
                   : "bg-background text-muted-foreground hover:text-foreground",
               )}
             >
@@ -804,9 +792,6 @@ const ChatComposer = React.memo(function ChatComposer({
         <div className="flex flex-wrap items-center justify-between gap-2 px-1">
           <p className="text-[9px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
             {shortcutHint}
-          </p>
-          <p className="text-[9px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
-            {tokenText}
           </p>
         </div>
       </div>
@@ -845,7 +830,7 @@ function ChatThreadView({
   const [articlePickerOpen, setArticlePickerOpen] = useState(false)
   const [articleOptions, setArticleOptions] = useState<Array<{ slug: string; title: string }>>([])
 
-  const { messages, sendMessage, stop, error, isBusy, slowPhase, estimateInputTokens } =
+  const { messages, sendMessage, stop, error, isBusy, slowPhase } =
     useThreadChat({
       threadId: thread.id,
       initialMessages: thread.messages,
@@ -955,7 +940,6 @@ function ChatThreadView({
                 stop={handleStop}
                 isBusy={isBusy}
                 slowPhase={slowPhase}
-                estimateInputTokens={estimateInputTokens}
                 error={error}
                 placeholder={t("textPromptPlaceholder")}
                 loadingLabel={t("loading")}
@@ -967,7 +951,6 @@ function ChatThreadView({
                 cancelLabel={t("cancel")}
                 shortcutHint={t("shortcutHint")}
                 promptLabel={t("promptLabel")}
-                tokensLabel={t("tokenCountLabel")}
               />
 
               <RecommendedPromptChips
@@ -1018,7 +1001,6 @@ function ChatThreadView({
         stop={handleStop}
         isBusy={isBusy}
         slowPhase={slowPhase}
-        estimateInputTokens={estimateInputTokens}
         error={error}
         placeholder={t("textPromptPlaceholder")}
         loadingLabel={t("loading")}
@@ -1030,7 +1012,6 @@ function ChatThreadView({
         cancelLabel={t("cancel")}
         shortcutHint={t("shortcutHint")}
         promptLabel={t("promptLabel")}
-        tokensLabel={t("tokenCountLabel")}
       />
     </div>
   )

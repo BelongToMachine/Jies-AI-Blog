@@ -27,7 +27,7 @@ export default function TimelineBlock({
         {items.map((item, index) => (
           <div key={index} className="flex gap-4">
             <div className="flex flex-col items-center">
-              <div className="h-3 w-3 border-2 border-primary bg-background" />
+              <div className="h-3 w-3 rounded-full border-2 border-primary bg-background" />
               {index < items.length - 1 ? (
                 <div className="mt-1 w-px flex-1 bg-border/60" />
               ) : null}

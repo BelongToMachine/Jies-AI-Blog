@@ -26,7 +26,7 @@ export default function ArticleSummaryBlock({
         {articles.map((article, index) => (
           <div
             key={index}
-            className="border-b border-border/40 pb-3 last:border-0 last:pb-0"
+            className="rounded-xl border border-border/40 p-3 transition-colors duration-200 hover:border-primary/50"
           >
             <p className="mb-1 text-[12px] font-medium tracking-[0.02em] text-foreground">
               <Link

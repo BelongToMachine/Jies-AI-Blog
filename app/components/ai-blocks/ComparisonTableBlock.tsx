@@ -22,7 +22,7 @@ export default function ComparisonTableBlock({
         </p>
       ) : null}
 
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto rounded-xl border border-border/60 transition-colors duration-200 hover:border-primary/50">
         <table className="w-full border-collapse text-[12px] md:text-[13px]">
           <thead>
             <tr className="border-b-2 border-border">

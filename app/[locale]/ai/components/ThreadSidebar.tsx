@@ -101,7 +101,7 @@ export default function ThreadSidebar({
                     "group relative rounded-xl border-2 transition-colors duration-200",
                     isActive
                       ? "ai-lab-pixel-button--active"
-                      : "border-transparent hover:border-border hover:bg-accent/60",
+                      : "border-transparent hover:border-[#fcc31e] hover:bg-[#fcc31e]/[0.06] focus-within:border-[#fcc31e]",
                   )}
                   transition={
                     shouldReduceMotion
@@ -115,7 +115,7 @@ export default function ThreadSidebar({
 
                   <button
                     onClick={() => onSelectThread(thread.id)}
-                    className="w-full px-4 py-2.5 pr-12 text-left"
+                    className="w-full rounded-xl px-4 py-2.5 pr-12 text-left focus-visible:outline-none"
                     aria-current={isActive ? "page" : undefined}
                   >
                     <div className="flex items-center gap-2">
@@ -149,7 +149,7 @@ export default function ThreadSidebar({
                       event.stopPropagation()
                       onDeleteThread(thread.id)
                     }}
-                    className="absolute right-1 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center text-base font-medium leading-none text-muted-foreground transition-colors hover:bg-transparent hover:text-danger md:hidden"
+                    className="absolute right-1 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-xl text-base font-medium leading-none text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-destructive md:hidden"
                     aria-label={t("deleteChat") ?? "Delete chat"}
                     title={t("deleteChat") ?? "Delete chat"}
                   >
@@ -160,7 +160,7 @@ export default function ThreadSidebar({
                       event.stopPropagation()
                       onDeleteThread(thread.id)
                     }}
-                    className="absolute right-1 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center text-base font-medium leading-none text-muted-foreground transition-colors hover:bg-transparent hover:text-danger md:group-hover:inline-flex md:group-focus-within:inline-flex"
+                    className="absolute right-1 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-xl text-base font-medium leading-none text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-destructive md:group-hover:inline-flex md:group-focus-within:inline-flex"
                     aria-label={t("deleteChat") ?? "Delete chat"}
                     title={t("deleteChat") ?? "Delete chat"}
                   >
@@ -183,7 +183,7 @@ export default function ThreadSidebar({
           · {t("autoSaved")}
         </p>
         <div className="mt-3 border-t border-border/35 pt-3">
-          <MotionPreferenceControl />
+          <MotionPreferenceControl className="flex-wrap justify-start" />
         </div>
       </div>
     </div>

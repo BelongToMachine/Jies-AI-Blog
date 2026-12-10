@@ -27,7 +27,7 @@ function ReferenceCard({
   )
 
   return (
-    <div className="border-l-2 border-primary/30 bg-primary/[0.04] py-2 pl-3 pr-2">
+    <div className="rounded-xl border-l-2 border-primary/30 bg-primary/[0.04] py-2 pl-3 pr-2 transition-colors duration-200 hover:border-primary/70">
       <p className="text-[12px] font-medium tracking-[0.02em] text-foreground">{titleNode}</p>
       <p className="text-[12px] leading-6 tracking-[0.04em] text-muted-foreground">{item.reason}</p>
     </div>

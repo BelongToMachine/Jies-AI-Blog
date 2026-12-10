@@ -30,10 +30,10 @@ export default function RecommendedPromptChips({
             void onSelect(prompt)
           }}
           className={cn(
-            "ai-lab-pixel-button h-auto max-w-full border-border bg-background px-3.5 py-2.5 text-left text-[10px] text-foreground shadow-none",
+            "ai-lab-pixel-button h-auto max-w-full border-border bg-background px-3.5 py-2.5 text-left text-[10px] text-foreground shadow-none hover:border-[#fcc31e] hover:bg-[#fcc31e]/[0.06] focus-visible:border-[#fcc31e] focus-visible:ring-0 focus-visible:ring-offset-0",
             prompt.mode === "article-picker" ? "ai-lab-featured-chip" : "",
             articlePickerOpen && prompt.mode === "article-picker"
-              ? "ai-lab-pixel-button--active"
+              ? "ai-lab-pixel-button--active border-[#fcc31e] bg-[#fcc31e]/10"
               : "",
           )}
         >

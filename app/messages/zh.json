@@ -23,7 +23,6 @@
     "assistantResponseReady": "AI 回复已完成。",
     "externalLinkHint": "在新标签页打开",
     "toolError": "工具错误",
-    "tokenCountLabel": "个 token",
     "textPromptPlaceholder": "可以直接问项目背景、技术选型、页面细节、文章内容，或者我最近在研究什么...",
     "imagePromptPlaceholder": "说明截图里是什么，以及你想了解我在这个页面或项目里的哪些思考...",
     "imageLabel": "参考图片",

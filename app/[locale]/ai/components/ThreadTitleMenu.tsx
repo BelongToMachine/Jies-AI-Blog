@@ -130,7 +130,7 @@ export default function ThreadTitleMenu({
   if (isRenaming) {
     return (
       <div ref={rootRef} className="relative min-w-0">
-        <div className="flex items-center gap-2 border-2 border-primary bg-background px-3 py-2">
+        <div className="flex items-center gap-2 rounded-xl border-2 border-[#fcc31e] bg-background px-3 py-2">
           <input
             ref={inputRef}
             value={draftTitle}
@@ -190,7 +190,7 @@ export default function ThreadTitleMenu({
       {isOpen ? (
         <div
           id="thread-actions-menu"
-          className="absolute left-0 top-full z-40 mt-2 min-w-[220px] border-2 border-border bg-background p-2 shadow-[0_18px_42px_hsl(var(--background)/0.24)]"
+          className="absolute left-0 top-full z-40 mt-2 min-w-[220px] rounded-xl border-2 border-border bg-background p-2 shadow-[0_18px_42px_hsl(var(--background)/0.24)]"
           role="menu"
           aria-labelledby="thread-actions-trigger"
           tabIndex={-1}

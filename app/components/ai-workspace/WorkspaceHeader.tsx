@@ -55,7 +55,7 @@ export default function WorkspaceHeader({
           <button
             type="button"
             onClick={handleClear}
-            className="px-2 py-1 text-[9px] font-medium uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-danger"
+            className="rounded-xl border-2 border-transparent px-2 py-1 text-[9px] font-medium uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:border-destructive/70 hover:bg-destructive/10 hover:text-danger focus-visible:border-destructive/70 focus-visible:outline-none"
             aria-label={t("clearWorkspace")}
             title={t("clearWorkspace")}
           >

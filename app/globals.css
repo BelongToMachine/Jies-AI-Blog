@@ -799,12 +799,18 @@ html[data-motion-level="limited"] .wind__lane {
 
   .ai-lab-message-card--user {
     border: 1px solid hsl(var(--border) / 0.48);
+    border-radius: 0.75rem;
     background: linear-gradient(
       180deg,
       hsl(var(--background) / 0.96),
       hsl(var(--background) / 0.9)
     );
     box-shadow: 0 10px 24px hsl(var(--background) / 0.08);
+    transition: border-color 200ms;
+  }
+
+  .ai-lab-message-card--user:hover {
+    border-color: hsl(var(--primary) / 0.5);
   }
 
   .ai-lab-message-card--thinking {
@@ -851,13 +857,11 @@ html[data-motion-level="limited"] .wind__lane {
   }
 
   .ai-lab-pixel-button:hover {
-    @apply border-border bg-accent/60 text-foreground;
+    @apply border-[#fcc31e] bg-[#fcc31e]/[0.06] text-foreground;
   }
 
   .ai-lab-pixel-button:focus-visible {
-    @apply border-border bg-accent/60 text-foreground outline-none ring-0;
-    outline: 2px solid hsl(var(--ring));
-    outline-offset: 3px;
+    @apply border-[#fcc31e] bg-[#fcc31e]/[0.06] text-foreground outline-none ring-0;
   }
 
   .ai-lab-pixel-button:disabled {
@@ -926,27 +930,38 @@ html[data-motion-level="limited"] .wind__lane {
 
   .ai-lab-featured-chip:hover,
   .ai-lab-featured-chip:focus-visible {
-    @apply border-border bg-accent/60 text-foreground;
+    @apply border-[#fcc31e] text-foreground;
+    background: rgb(252 195 30 / 0.06);
   }
 
   .ai-lab-pixel-button--active {
-    @apply border-primary bg-primary/10 text-foreground;
+    @apply border-[#fcc31e] bg-[#fcc31e]/10 text-foreground;
   }
 
   .ai-lab-pixel-button--active:hover,
   .ai-lab-pixel-button--active:focus-visible {
-    @apply border-primary bg-primary/10 text-foreground;
+    @apply border-[#fcc31e] bg-[#fcc31e]/10 text-foreground;
+  }
+
+  .ai-lab-featured-chip.ai-lab-pixel-button--active {
+    background: rgb(252 195 30 / 0.1);
   }
 
   .ai-lab-pixel-menu-item {
     @apply flex min-h-11 w-full items-center gap-3 rounded-xl border-2 border-transparent bg-transparent px-3 py-2 text-left text-foreground transition-colors duration-200;
   }
 
-  .ai-lab-pixel-menu-item:hover {
-    @apply border-border bg-accent/60 text-foreground;
+  .ai-lab-pixel-menu-item.ai-lab-pixel-button--active {
+    @apply border-[#fcc31e] bg-[#fcc31e]/10 text-foreground;
   }
 
-  .ai-lab-pixel-menu-item--danger:hover {
+  .ai-lab-pixel-menu-item:hover,
+  .ai-lab-pixel-menu-item:focus-visible {
+    @apply border-[#fcc31e] bg-[#fcc31e]/[0.06] text-foreground outline-none;
+  }
+
+  .ai-lab-pixel-menu-item--danger:hover,
+  .ai-lab-pixel-menu-item--danger:focus-visible {
     @apply border-destructive/70 bg-destructive/10 text-danger;
   }
 
