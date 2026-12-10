@@ -274,7 +274,7 @@ export default function LiveDistanceCard() {
         </div>
       ) : null}
       <div className="bg-[linear-gradient(180deg,hsl(var(--accent))/0.44,transparent)] p-3 sm:p-4 md:p-5">
-        <div className="overflow-hidden bg-[linear-gradient(180deg,#cfe6f2_0%,#d9ecf6_100%)]">
+        <div className="overflow-hidden rounded-xl transition-transform duration-200 hover:scale-[1.015] motion-reduce:hover:scale-100">
           <DistanceMapGraphic
             ariaLabel={ariaLabel}
             loadState={loadState}
@@ -473,7 +473,7 @@ function DistanceMapGraphic({
       ref={mapRef}
       role="img"
       aria-label={ariaLabel}
-      className="relative aspect-[1.72/1] w-full overflow-hidden bg-[#121b26] sm:aspect-[1.9/1] md:aspect-[2/1] lg:aspect-[1.84/1]"
+      className="relative aspect-[1.72/1] w-full overflow-hidden rounded-xl bg-[#121b26] sm:aspect-[1.9/1] md:aspect-[2/1] lg:aspect-[1.84/1]"
     >
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_12%,rgba(67,92,126,0.2),transparent_30%),linear-gradient(180deg,#192432_0%,#111a25_100%)]" />
       <div
