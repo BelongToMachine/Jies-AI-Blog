@@ -12,7 +12,7 @@ interface Props {
 
 const PostSummary = ({ total, webDev, ai, nonTech }: Props) => {
   return (
-    <div className="mt-4 flex flex-col gap-4 md:mt-8 md:gap-5 lg:flex-row lg:items-stretch">
+    <div className="flex flex-col gap-4 md:gap-5 lg:flex-row lg:items-stretch">
       <div className="flex min-w-0 flex-col gap-5 lg:flex-[0.92]">
         <BlogSummary total={total} webDev={webDev} ai={ai} nonTech={nonTech} />
         <BlogChart open={webDev} inProgress={ai} closed={nonTech} />
